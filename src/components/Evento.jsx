@@ -23,7 +23,7 @@ export default function Evento({ evento, estilo }) {
     >
       <div className="font-semibold">
         <span title={evento.tipo}>{estilo.emoji}</span>{" "}
-      {evento.tipo?.toLowerCase() === "cumpleaños" && evento.fechaObj
+      {evento.tipo?.toLowerCase() === "cumpleaños" && evento.fechaObj && evento.origen !== "padron-rotary-almafuerte-v1"
       ? (() => {
           const edad = new Date().getFullYear() - evento.fechaObj.getFullYear();
           return `${evento.titulo.trim()}${edad > 0 ? ` (${edad})` : ""}`;

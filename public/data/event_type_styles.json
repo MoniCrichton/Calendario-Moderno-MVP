@@ -10,9 +10,14 @@
     "color": "#00FA9A"
   },
   {
-  "tipo": "aniversario_club",
-  "emoji": "🎉",
-  "color": "#FFD700"
+    "tipo": "aniversario_club",
+    "emoji": "🎉",
+    "color": "#FFD700"
+  },
+  {
+    "tipo": "aniversario rotario",
+    "emoji": "⚙️",
+    "color": "#F7A81B"
   },
   {
     "tipo": "feriado",
@@ -110,9 +115,8 @@
     "color": "#E0E0E0"
   },
   {
-  "tipo": "tesoreria",
-  "emoji": "💰",
-  "color": "#4B5563"
+    "tipo": "tesoreria",
+    "emoji": "💰",
+    "color": "#4B5563"
   }
-
 ]

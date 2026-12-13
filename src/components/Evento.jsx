@@ -5,6 +5,13 @@ export default function Evento({ evento, estilo }) {
     ? { backgroundColor: estilo.color }
     : {};
 
+  // El título de los aniversarios sincronizados ya puede incluir el engranaje.
+  // Mostrar un solo icono cuando el estilo de la categoría lo proporciona.
+  const tituloVisible = evento.tipo?.toLowerCase() === "aniversario rotario" &&
+    estilo.emoji === "⚙️"
+    ? evento.titulo.trim().replace(/^⚙\uFE0F?\s*/, "")
+    : evento.titulo.trim();
+
   // 🟢 Log para debug
   console.log("🟢 Evento:", evento.titulo, "| Mostrar:", evento.mostrar, "| Tipo:", evento.tipo);
 
@@ -12,16 +19,16 @@ export default function Evento({ evento, estilo }) {
     <div
       className="evento"
       style={fondoColor}
-      title={`${estilo.emoji} ${evento.titulo}`}
+      title={`${estilo.emoji} ${tituloVisible}`}
     >
       <div className="font-semibold">
         <span title={evento.tipo}>{estilo.emoji}</span>{" "}
-      {evento.tipo?.toLowerCase() === "cumpleaños" && evento.fechaObj
+      {evento.tipo?.toLowerCase() === "cumpleaños" && evento.fechaObj && evento.origen !== "padron-rotary-almafuerte-v1"
       ? (() => {
           const edad = new Date().getFullYear() - evento.fechaObj.getFullYear();
           return `${evento.titulo.trim()}${edad > 0 ? ` (${edad})` : ""}`;
         })()
-      : evento.titulo.trim()}
+      : tituloVisible}
       </div>
 
       {evento.horaInicio &&
